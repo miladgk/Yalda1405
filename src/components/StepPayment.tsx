@@ -68,6 +68,7 @@ export function StepPayment({
           <strong className="text-[#fae3bb]">
             {toFa(totalFee)} یورو ({toFa(form.guests)} نفر)
           </strong>
+          <span className="mr-1.5 text-[11px] text-[#cbb9c2]">· کودکان زیر ۷ سال رایگان</span>
         </span>
       </div>
 
