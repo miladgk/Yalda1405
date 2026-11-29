@@ -121,7 +121,7 @@ export function StepInvitation({ isFull }: StepInvitationProps) {
         </div>
 
         <h2 className="mx-auto mb-1 max-w-xl text-balance text-base font-extrabold leading-relaxed text-[#fbf6f0] sm:text-xl">
-          در بلندترین شب زمستان شمال، کنار هم یلدا را جشن می‌گیریم
+          در بلندترین شب زمستان، کنار هم یلدا را جشن می‌گیریم
         </h2>
         <p className="mx-auto max-w-lg text-xs font-light leading-relaxed text-[#e2d4dc] sm:text-sm">
           دورهمی صمیمی مراسم شب یلدای ۱۴۰۵ در هلسینکی با اکران فیلم، چای داغ و تنقلات یلدایی.

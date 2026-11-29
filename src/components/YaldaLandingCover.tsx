@@ -158,7 +158,7 @@ export function YaldaLandingCover({ onEnter, isExiting = false }: YaldaLandingCo
             className="mb-5 max-w-md text-xs leading-7 text-[#efe4ea] drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] sm:text-base sm:leading-8"
             style={{ transform: 'translateZ(30px)' }}
           >
-            چله‌نشینی امسال هم از راه می‌رسد؛ بیایید طبق رسم هر ساله‌مان، در بلندترین شب زمستان شمال دوباره کنار هم جمع شویم و با گرمای دیدار، انار و موسیقی، یلدایی به‌یادماندنی بسازیم.
+            چله‌نشینی امسال هم از راه می‌رسد؛ بیایید طبق رسم هر ساله‌مان، در بلندترین شب زمستان دوباره کنار هم جمع شویم و با گرمای دیدار، انار و موسیقی، یلدایی به‌یادماندنی بسازیم.
           </p>
 
           {/* Living Guilloché Divider */}
