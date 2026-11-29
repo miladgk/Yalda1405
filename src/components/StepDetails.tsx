@@ -232,6 +232,9 @@ export function StepDetails({
               {EVENT_CONFIG.pricePerPerson} € × {form.guests} = {totalFee} €
             </span>
           </div>
+          <p className="text-[11px] text-[#cbb9c2]">
+            ورودی برای کودکان زیر ۷ سال رایگان است.
+          </p>
         </div>
       </div>
 
