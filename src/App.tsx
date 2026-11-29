@@ -8,6 +8,7 @@ import { StepPayment } from './components/StepPayment';
 import { StepTicket } from './components/StepTicket';
 import { SvgDefs } from './components/SvgDefs';
 import { YaldaLandingCover } from './components/YaldaLandingCover';
+import { ScrollDownCue } from './components/ScrollDownCue';
 import {
   EVENT_CONFIG,
   INITIAL_FORM_STATE,
@@ -109,6 +110,7 @@ export default function App() {
   const [ticket, setTicket] = useState<TicketRecord | null>(null);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const scrollContentRef = useRef<HTMLDivElement | null>(null);
 
   const capacity = useMemo(
     () => computeCapacityState(capacityTotal, bookedCount),
@@ -441,37 +443,45 @@ export default function App() {
           />
 
             {/* Stage Content Viewport */}
-            <div
-              ref={scrollRef}
-              className="stage-scroll relative z-[4] min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-7 sm:py-5"
-            >
-              <div key={step} className={stageAnimClass}>
-                {step === 1 && <StepInvitation isFull={capacity.isFull} />}
-                {step === 2 && (
-                  <StepDetails
-                    form={form}
-                    remainingSeats={capacity.remaining}
-                    errorMsg={step2Error?.message ?? null}
-                    errorField={step2Error?.field}
-                    googleAuthEnabled={googleAuthEnabled}
-                    googleUser={googleUser}
-                    onGoogleSignInSuccess={handleGoogleSignInSuccess}
-                    onGoogleSignInError={handleGoogleSignInError}
-                    onSwitchGoogleAccount={handleSwitchGoogleAccount}
-                    onChangeField={handleFieldChange}
-                    onAdjustGuests={handleAdjustGuests}
-                  />
-                )}
-                {step === 3 && (
-                  <StepPayment
-                    form={form}
-                    errorMsg={step3Error}
-                    onChangeField={handleFieldChange}
-                    onToggleVolunteer={handleToggleVolunteer}
-                  />
-                )}
-                {step === 4 && ticket && <StepTicket ticket={ticket} onReset={handleReset} />}
+            <div className="relative z-[4] flex min-h-0 flex-1 flex-col">
+              <div
+                ref={scrollRef}
+                className="stage-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-7 sm:py-5"
+              >
+                <div ref={scrollContentRef} key={step} className={stageAnimClass}>
+                  {step === 1 && <StepInvitation isFull={capacity.isFull} />}
+                  {step === 2 && (
+                    <StepDetails
+                      form={form}
+                      remainingSeats={capacity.remaining}
+                      errorMsg={step2Error?.message ?? null}
+                      errorField={step2Error?.field}
+                      googleAuthEnabled={googleAuthEnabled}
+                      googleUser={googleUser}
+                      onGoogleSignInSuccess={handleGoogleSignInSuccess}
+                      onGoogleSignInError={handleGoogleSignInError}
+                      onSwitchGoogleAccount={handleSwitchGoogleAccount}
+                      onChangeField={handleFieldChange}
+                      onAdjustGuests={handleAdjustGuests}
+                    />
+                  )}
+                  {step === 3 && (
+                    <StepPayment
+                      form={form}
+                      errorMsg={step3Error}
+                      onChangeField={handleFieldChange}
+                      onToggleVolunteer={handleToggleVolunteer}
+                    />
+                  )}
+                  {step === 4 && ticket && <StepTicket ticket={ticket} onReset={handleReset} />}
+                </div>
               </div>
+
+              <ScrollDownCue
+                scrollContainerRef={scrollRef}
+                contentRef={scrollContentRef}
+                watchKey={`${entryPhase}-${step}`}
+              />
             </div>
 
             {/* Pinned Footer Navigation (hidden on Step 4) */}
