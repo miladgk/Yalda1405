@@ -133,8 +133,13 @@ export function StepPayment({
       >
         <div className="overflow-hidden">
           <div className="space-y-3 rounded-2xl border border-[#dfb16b]/40 bg-gradient-to-br from-[#dfb16b]/12 to-[#0a060d]/70 p-3.5 sm:p-4">
-            <div className="flex items-center justify-between gap-2 border-b border-[#dfb16b]/20 pb-2">
-              <span className="text-xs font-semibold text-[#e2d4dc]">اطلاعات واریز آنلاین</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dfb16b]/20 pb-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-[#e2d4dc]">اطلاعات واریز آنلاین</span>
+                <span className="rounded-md border border-[#dfb16b]/30 bg-[#dfb16b]/12 px-2 py-0.5 text-[11px] font-bold text-[#fae3bb]">
+                  به نام: {EVENT_CONFIG.paymentRecipient}
+                </span>
+              </div>
               <span dir="ltr" className="text-xs font-semibold text-[#f5ede6]">
                 <span className="bk-edge">M</span>obilePay
                 <span className="mx-1 text-[#dfb16b]/60">/</span>IBA
@@ -198,9 +203,16 @@ export function StepPayment({
               </div>
             </div>
 
-            <p className="text-xs text-[#fae3bb]">
-              پیام واریز (Reference): <strong dir="ltr">Yalda + نام شما</strong>
-            </p>
+            <div className="rounded-xl border border-[#dfb16b]/45 bg-[#dfb16b]/12 px-3 py-2 text-xs leading-relaxed text-[#fae3bb]">
+              <span>در قسمت پیام واریز (Message) حتماً کلمه </span>
+              <strong
+                dir="ltr"
+                className="mx-1 inline-block rounded-md border border-[#fae3bb]/40 bg-[#0a060d]/70 px-2 py-0.5 font-extrabold tracking-wide text-white"
+              >
+                gift
+              </strong>
+              <span> را بنویسید.</span>
+            </div>
             <input
               id="paymentRef"
               type="text"

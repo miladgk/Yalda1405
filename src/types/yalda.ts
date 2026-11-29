@@ -11,6 +11,7 @@ export interface EventConfig {
   filmDesc: string;
   mobilePay: string;
   iban: string;
+  paymentRecipient: string;
   contact: string;
   pricePerPerson: number;
   maxCapacity: number;
@@ -26,8 +27,9 @@ export const EVENT_CONFIG: EventConfig = {
   mapsUrl: 'https://www.google.com/maps/dir/?api=1&hl=en&destination=Prinssintie%201,Helsinki',
   scheduleSummary: 'شروع برنامه و اکران فیلم ۱۵:۳۰ تا ۱۷:۴۵ · دورهمی یلدایی از ۱۸:۰۰',
   filmDesc: 'اکران فیلم (۱۵:۳۰ تا ۱۷:۴۵)',
-  mobilePay: '040 123 4567',
-  iban: 'FI00 0000 0000 0000 00',
+  mobilePay: '+358417121369',
+  iban: 'FI96 3939 0063 2380 34',
+  paymentRecipient: 'میلاد قائمی',
   contact: 'avidry.finland@gmail.com',
   pricePerPerson: 5,
   maxCapacity: 40,
